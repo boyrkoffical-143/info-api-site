@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<input id="num" placeholder="Enter number">
+<button onclick="getData()">Search</button>
+
+<p id="result"></p>
+
+<script>
+function getData() {
+  let num = document.getElementById("num").value;
+
+  fetch(`/api/info?number=${num}`)
+    .then(res => res.json())
+    .then(data => {
+      document.getElementById("result").innerText =
+        JSON.stringify(data);
+    });
+}
+</script>
+
+</body>
+</html>
